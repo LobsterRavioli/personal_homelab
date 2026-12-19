@@ -1,0 +1,18 @@
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: traefik-gateway
+      namespace: traefik
+      sectionName: websecure
+  hostnames: [opengym.kubetom.dev]
+api:
+  image:
+    tag: 1.4.7 # uguale a web
+  env:
+    # le passkey sono legate a questo nome: se cambia, smettono di funzionare
+    RP_ID: opengym.kubetom.dev
+    ORIGIN: https://opengym.kubetom.dev
+    ALLOW_GUEST: "0"
+web:
+  image:
+    tag: 1.4.7
