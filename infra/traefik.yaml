@@ -11,10 +11,10 @@ spec:
       targetRevision: 43.3.1
       helm:
         valueFiles:
-          - $values/charts/traefik/values.yaml
+          - $repo/values/traefik/values.yaml
     - repoURL: https://github.com/LobsterRavioli/personal_homelab.git
       targetRevision: main
-      ref: values
+      ref: repo
   destination:
     server: https://kubernetes.default.svc
     namespace: traefik

@@ -11,11 +11,11 @@ spec:
       targetRevision: 0.16.2
       helm:
         valueFiles:
-          - $values/charts/metallb/values.yaml
+          - $repo/values/metallb/values.yaml
     - repoURL: https://github.com/LobsterRavioli/personal_homelab.git
       targetRevision: main
-      ref: values
-      path: charts/metallb
+      ref: repo
+      path: values/metallb
       directory:
         include: pool.yaml # gli IP riservati
   destination:

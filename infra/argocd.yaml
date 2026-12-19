@@ -11,10 +11,10 @@ spec:
       targetRevision: 10.20.12
       helm:
         valueFiles:
-          - $values/charts/argocd/values.yaml
+          - $repo/values/argocd/values.yaml
     - repoURL: https://github.com/LobsterRavioli/personal_homelab.git
       targetRevision: main
-      ref: values
+      ref: repo
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd

@@ -11,10 +11,10 @@ spec:
       targetRevision: 1.13.1
       helm:
         valueFiles:
-          - $values/charts/longhorn/values.yaml
+          - $repo/values/longhorn/values.yaml
     - repoURL: https://github.com/LobsterRavioli/personal_homelab.git
       targetRevision: main
-      ref: values
+      ref: repo
   destination:
     server: https://kubernetes.default.svc
     namespace: longhorn-system
