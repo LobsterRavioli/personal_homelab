@@ -14,6 +14,7 @@ api:
     ORIGIN: https://opengym.kubetom.dev
     ALLOW_GUEST: "0"
     FIRST_USER_ADMIN: "1" # il primo profilo creato diventa admin
+    INVITE_ONLY: "1" # nuovi profili solo con codice invito
 web:
   image:
     tag: 1.4.7
