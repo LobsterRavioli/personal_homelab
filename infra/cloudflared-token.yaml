@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: cloudflared-token
+  namespace: cloudflared
+spec:
+  encryptedData:
+    token: AgAi20GQKsO2xC0HT49i8ZYJB8MIbuK3+Z9dhvkQXQq48/btzM+iciqaJ3G+0eGd6moeQAMY+MkWneJrT2e/mKKAUVPmIXUKqJcK1aUMhmWjdymi0cs+Co+j/OuLv4DA5ngC3f+uvgsR2tsUg9hYEZ96r1WclLArcgrc6OhuIDM1O0akTTur0mheX9FPF6YuE31kIUTkeQ1MwpaSHyGGjqbBI91G4LuaeUOS3ey98AlmX53Vb/vpXZxEUYpMre10ms/OlkpQWucXoWlgDtl7mi9+1PluRfYjpi397QeQKOQlc6d+sxdsNCvQGkDABkMsvzG7MCy9OaA4QTbz1EN3haNL0T/cYWmfTgjXvrLrJkuDFd3jxPTTpf/eTrPQAfm3KRBnDGiLheVeLWyygU6AZQQCMSkhGUIIT/yIa47EyV0PCkmlE2K+biZ9KHRyIOqChlwT8Jy2Ph3TfT0aEUnMK+8Q730YVeCgEJUdVSPumITZ5/ssHyyRPEK2UMH5M3saiPmfg/zr+v3kpPNe2dd9M5U1UWnfcmkf9fvFvuOXdihoLhEoNZ1vTPu0D/32EiBHqdqRm2ZWABHPBPSlZNYAnmslCOkufpIN6ZXHzFkNcrBVvpDPFSmfVfJkehl86qFEsgFEal2/l3W5vbh3qt4x6vlMBKQ6UbozJpwOURtNh1Uh5aU9paWWyQkKOo+wZnXrT7L2SHcPRHpDgDhvEuaAb6IxrgjF0Y8RWAM0Y01HH8rSy/pBYnDu0KlBv3TdsdLm7OM6q/suehSHhCYu5sKUGIW/RBDa79p2FIxPju2hH39S0lOSc12eHvCFuNPi+Imn3TrrP2zQuQuolDZoyp7Lrd1EvU2nRORD80Y7WCAR1DaalS5v0CDtA61iZdYY2RYj4MdiHyAq3tRD+r+bxvPb2VdRjHpD5pYANc23WnynxpW0ObaiHNZQXZk=
+  template:
+    metadata:
+      name: cloudflared-token
+      namespace: cloudflared

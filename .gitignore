@@ -5,3 +5,9 @@
 crash.log
 *.tfvars
 # .terraform.lock.hcl invece VA committato: fissa le versioni esatte dei provider
+
+# File di lavoro di Claude, solo in locale (il repo è pubblico)
+/.claude/
+/CLAUDE.md
+/HISTORY.md
+/docs/
