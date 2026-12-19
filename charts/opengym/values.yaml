@@ -13,6 +13,7 @@ api:
     RP_ID: opengym.kubetom.dev
     ORIGIN: https://opengym.kubetom.dev
     ALLOW_GUEST: "0"
+    FIRST_USER_ADMIN: "1" # il primo profilo creato diventa admin
 web:
   image:
     tag: 1.4.7
