@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: pihole-admin
+  namespace: pihole
+spec:
+  encryptedData:
+    password: AgA9sInjYhg1QujZMQkdUGct28K2EQZXSEFMUxm4MW963wQU59emGXXUl72Th9gJ+drh/F+KJ5tnYwp+onzwK0WjAth9OKfn+IFMpJ7y2rxqcJf85jTAY64h7fvCTb/oaRvxXdvAQfsWvzWI4jqtiZnIxBHX2bxEHxdtTvolFdXi8E6xw33nnF0XgywBdOQ8UZaKmwkNzumq60FIzL9LC9YwT8OL/hrqLrDbQEZg45Iu6+4h6joyr/75j5TA94MfB7ZiJHVBRv70PxGGOsC0Ng0d4TLz8Nd04IyZLS0BNtNUPQUzQKsrYmbki4bS8YE4sEVr06B8S9++PlJGS+kMla4I6t/ecLBINIZ4yTMKxi7jKDdq0SsAfBmmJ1A5BLBM8BOhrKBRctx4SOxcNdl1s55srCZehj9Kt6wH6/rTGTeftD6pBuJ0tRyLbXEAKVuoJNQcJAH6PgKbZfemOfEMhoP8RUAJQZqbHoiXazSX/thxt6fsPwp9EoAu9SH6hzd/w3EjFon7bodHe7NBGXfKytFED5M+LRbpt9ZGxnVEHr0Z3147+3Mmzef1ZyCPrezq+XJcPCZp+GdWVy9M6q1jumaGJbrYOb+ErTaiFDRBWQA3UjE201ukL3eF/TolNCtFdFTwsDKeFSMh/EI9ZkdV5Sj0y2u4fpbJepqGuXqzwFP2LuJjKBmw89wyKVoAqwiNoTCVB1hQVT6/Mg==
+  template:
+    metadata:
+      name: pihole-admin
+      namespace: pihole

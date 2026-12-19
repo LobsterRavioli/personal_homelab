@@ -1,0 +1,33 @@
+strategyType: Recreate # volume RWO
+serviceDns:
+  mixedService: true # TCP e UDP sullo stesso IP
+  type: LoadBalancer
+  annotations:
+    metallb.io/loadBalancerIPs: 192.168.1.241
+serviceDhcp:
+  enabled: false # il DHCP resta al modem
+virtualHost: pihole.home.lan
+admin:
+  existingSecret: pihole-admin
+persistentVolumeClaim:
+  enabled: true
+DNS1: 1.1.1.1
+DNS2: 9.9.9.9
+dnsmasq:
+  customDnsEntries:
+    - address=/home.lan/192.168.1.240 # tutti i *.home.lan vanno a Traefik
+extraObjects: # il chart 2.x non ha HTTPRoute
+  - apiVersion: gateway.networking.k8s.io/v1
+    kind: HTTPRoute
+    metadata:
+      name: pihole
+    spec:
+      parentRefs:
+        - name: traefik-gateway
+          namespace: traefik
+          sectionName: websecure
+      hostnames: [pihole.home.lan]
+      rules:
+        - backendRefs:
+            - name: pihole-web
+              port: 80
