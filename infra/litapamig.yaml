@@ -24,7 +24,6 @@ data:
     body{font:17px/1.5 "Segoe UI",system-ui,sans-serif;color:#1b2733;background:#fff}
     [hidden]{display:none!important}
     .wrap{max-width:1000px;margin:auto;padding:0 20px}
-    .notice{background:#1b2733;color:#fff;font-size:14px;padding:8px 0}
     header{border-bottom:4px solid #fecb00}
     header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:18px;padding-bottom:18px}
     .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;line-height:1.2;color:#005293}
@@ -64,7 +63,6 @@ data:
     </style>
     </head>
     <body>
-    <div class="notice"><div class="wrap">This is NOT an official website of Sweden. Not even close. It’s a joke.</div></div>
     <header><div class="wrap">
     <div class="logo"><span aria-hidden="true">LPV</span><div>Litapåmigverket<small>Trust Me Agency</small></div></div>
     <div class="lang"><button data-l="Why? You already speak 100% Swedish.">SV</button><button data-l="Bro you are literally reading it.">EN</button><button data-l="Wrong country.">FI</button></div>
