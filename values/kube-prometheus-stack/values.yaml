@@ -1,0 +1,33 @@
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    retentionSize: 17GB
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 20Gi
+grafana:
+  admin:
+    existingSecret: grafana-admin
+  route:
+    main:
+      enabled: true
+      hostnames: [grafana.home.lan]
+      parentRefs:
+        - name: traefik-gateway
+          namespace: traefik
+          sectionName: websecure

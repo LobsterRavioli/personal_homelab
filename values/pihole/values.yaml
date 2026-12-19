@@ -1,11 +1,11 @@
-strategyType: Recreate # volume RWO
+strategyType: Recreate
 serviceDns:
-  mixedService: true # TCP e UDP sullo stesso IP
+  mixedService: true
   type: LoadBalancer
   annotations:
     metallb.io/loadBalancerIPs: 192.168.1.241
 serviceDhcp:
-  enabled: false # il DHCP resta al modem
+  enabled: false
 virtualHost: pihole.home.lan
 admin:
   existingSecret: pihole-admin
@@ -15,9 +15,8 @@ DNS1: 1.1.1.1
 DNS2: 9.9.9.9
 dnsmasq:
   customDnsEntries:
-    # host-record e non address=: con address= le query AAAA/HTTPS danno NXDOMAIN e iOS può non trovare il server
-    - host-record=pihole.home.lan,argocd.home.lan,192.168.1.240
-extraObjects: # il chart 2.x non ha HTTPRoute
+    - host-record=pihole.home.lan,argocd.home.lan,grafana.home.lan,192.168.1.240
+extraObjects:
   - apiVersion: gateway.networking.k8s.io/v1
     kind: HTTPRoute
     metadata:
