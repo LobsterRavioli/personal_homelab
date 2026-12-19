@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: longhorn
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://charts.longhorn.io
+      chart: longhorn
+      targetRevision: 1.13.1
+      helm:
+        valueFiles:
+          - $values/charts/longhorn/values.yaml
+    - repoURL: https://github.com/LobsterRavioli/personal_homelab.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: longhorn-system
+  syncPolicy: # sync manuale: prima si guardano le differenze
+    syncOptions:
+      - ServerSideApply=true # CRD troppo grandi per l'apply normale

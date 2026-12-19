@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://traefik.github.io/charts
+      chart: traefik
+      targetRevision: 43.3.1
+      helm:
+        valueFiles:
+          - $values/charts/traefik/values.yaml
+    - repoURL: https://github.com/LobsterRavioli/personal_homelab.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: traefik
+  syncPolicy: # sync manuale: prima si guardano le differenze
+    syncOptions:
+      - ServerSideApply=true # CRD troppo grandi per l'apply normale

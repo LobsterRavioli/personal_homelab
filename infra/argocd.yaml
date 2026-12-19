@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://argoproj.github.io/argo-helm
+      chart: argo-cd
+      targetRevision: 10.20.12
+      helm:
+        valueFiles:
+          - $values/charts/argocd/values.yaml
+    - repoURL: https://github.com/LobsterRavioli/personal_homelab.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy: # sync manuale: prima si guardano le differenze
+    syncOptions:
+      - ServerSideApply=true # CRD troppo grandi per l'apply normale
