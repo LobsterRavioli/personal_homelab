@@ -17,51 +17,26 @@ All nodes run Debian 13 with static IPs on `192.168.1.0/24`. kube-01 also hosts 
 
 ## Software topology
 
-The three nodes form a kubeadm cluster with Flannel as the pod network.
+The three nodes form a kubeadm cluster. All web traffic goes through Traefik, which picks the app by hostname.
 
 ```mermaid
-flowchart TB
-    visitor(["Internet user"]) -->|"*.kubetom.dev"| cf["Cloudflare"]
-    lan(["Home device"]) -->|"*.home.lan"| traefik
-    lan -->|"DNS, 192.168.1.241"| pihole
-    github["GitHub<br/>main branch"]
-
-    subgraph cluster["Kubernetes cluster"]
-        cloudflared["cloudflared"] --> traefik["Traefik gateway<br/>192.168.1.240"]
-        subgraph public["Public apps"]
-            opengym["openGym"]
-            joke["Joke page"]
-        end
-        subgraph home["Home only"]
-            pihole["Pi-hole"]
-            grafana["Grafana"]
-            headlamp["Headlamp"]
-            argocd["Argo CD"]
-        end
-        traefik --> public
-        traefik -->|"web UIs"| home
-        grafana --> prometheus["Prometheus"]
-        opengym --> longhorn[("Longhorn<br/>2 replicas")]
-        pihole --> longhorn
-        prometheus --> longhorn
-    end
-
-    cf -->|"tunnel"| cloudflared
-    argocd -.->|"reads infra/ and values/"| github
+flowchart LR
+    internet(["Internet"]) --> tunnel["Cloudflare Tunnel"] --> traefik["Traefik"]
+    lan(["Home network"]) --> traefik
+    traefik --> public["<b>*.kubetom.dev</b><br/>openGym<br/>Joke page"]
+    traefik --> home["<b>*.home.lan</b><br/>Argo CD<br/>Grafana<br/>Headlamp<br/>Pi-hole"]
 ```
+
+Behind the apps:
 
 | Component | Role |
 |-----------|------|
-| Argo CD | Deploys the apps in `infra/` from GitHub |
-| Traefik | Routes HTTPS traffic by hostname (Gateway API) |
-| MetalLB | Gives LAN IPs to Traefik and Pi-hole (`192.168.1.240-254`) |
-| cloudflared | Connects the cluster to Cloudflare for the public apps |
-| Longhorn | Replicates volumes on kube-02 and kube-03 |
-| Sealed Secrets | Decrypts the secrets stored encrypted in Git |
-| Pi-hole | DNS with ad blocking, resolves `*.home.lan` |
-| kube-prometheus-stack | Metrics, alerts and Grafana dashboards |
-| metrics-server | CPU and memory usage for `kubectl top` |
-| Headlamp | Read-only web UI for the cluster |
+| Argo CD | Deploys everything in `infra/` from GitHub |
+| Longhorn | Storage, replicated on kube-02 and kube-03 |
+| MetalLB | LAN IPs for Traefik and Pi-hole |
+| Pi-hole | Home DNS with ad blocking |
+| Prometheus | Metrics and alerts, shown in Grafana |
+| Sealed Secrets | Encrypted secrets in Git |
 
 ## Index
 
