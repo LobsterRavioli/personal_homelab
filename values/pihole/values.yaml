@@ -15,7 +15,8 @@ DNS1: 1.1.1.1
 DNS2: 9.9.9.9
 dnsmasq:
   customDnsEntries:
-    - address=/home.lan/192.168.1.240 # tutti i *.home.lan vanno a Traefik
+    # host-record e non address=: con address= le query AAAA/HTTPS danno NXDOMAIN e iOS può non trovare il server
+    - host-record=pihole.home.lan,argocd.home.lan,192.168.1.240
 extraObjects: # il chart 2.x non ha HTTPRoute
   - apiVersion: gateway.networking.k8s.io/v1
     kind: HTTPRoute
