@@ -26,7 +26,7 @@ spec:
             - name: TUNNEL_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: cloudflared-token # creato dal SealedSecret in cloudflared-token.yaml
+                  name: cloudflared-token
                   key: token
           readinessProbe:
             httpGet:

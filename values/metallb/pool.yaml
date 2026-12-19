@@ -1,4 +1,3 @@
-# Fuori dal DHCP del modem, che si ferma a .199
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:

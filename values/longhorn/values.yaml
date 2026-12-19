@@ -1,4 +1,4 @@
 persistence:
-  defaultClassReplicaCount: 2 # solo due worker
+  defaultClassReplicaCount: 2
 preUpgradeChecker:
-  jobEnabled: false # richiesto da Longhorn con Argo CD
+  jobEnabled: false

@@ -12,7 +12,7 @@ spec:
     helm:
       valuesObject:
         args:
-          - --kubelet-insecure-tls # i kubelet di kubeadm hanno certificati self-signed
+          - --kubelet-insecure-tls
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system

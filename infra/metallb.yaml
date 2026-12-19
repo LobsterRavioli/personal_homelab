@@ -17,10 +17,10 @@ spec:
       ref: repo
       path: values/metallb
       directory:
-        include: pool.yaml # gli IP riservati
+        include: pool.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: metallb-system
-  syncPolicy: # sync manuale: prima si guardano le differenze
+  syncPolicy:
     syncOptions:
-      - ServerSideApply=true # CRD troppo grandi per l'apply normale
+      - ServerSideApply=true

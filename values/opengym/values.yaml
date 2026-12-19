@@ -7,14 +7,13 @@ httpRoute:
   hostnames: [opengym.kubetom.dev]
 api:
   image:
-    tag: 1.4.7 # uguale a web
+    tag: 1.4.7
   env:
-    # le passkey sono legate a questo nome: se cambia, smettono di funzionare
     RP_ID: opengym.kubetom.dev
     ORIGIN: https://opengym.kubetom.dev
     ALLOW_GUEST: "0"
-    FIRST_USER_ADMIN: "1" # il primo profilo creato diventa admin
-    INVITE_ONLY: "1" # nuovi profili solo con codice invito
+    FIRST_USER_ADMIN: "1"
+    INVITE_ONLY: "1"
 web:
   image:
     tag: 1.4.7

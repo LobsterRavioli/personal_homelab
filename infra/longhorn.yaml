@@ -18,6 +18,6 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: longhorn-system
-  syncPolicy: # sync manuale: prima si guardano le differenze
+  syncPolicy:
     syncOptions:
-      - ServerSideApply=true # CRD troppo grandi per l'apply normale
+      - ServerSideApply=true

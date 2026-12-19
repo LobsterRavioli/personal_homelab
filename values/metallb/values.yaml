@@ -1,2 +1,2 @@
 frrk8s:
-  enabled: false # serve solo per BGP, qui si usa L2
+  enabled: false

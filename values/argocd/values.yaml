@@ -1,17 +1,17 @@
 global:
-  domain: argocd.home.lan # il nome che scriverai nel browser
+  domain: argocd.home.lan
 dex:
-  enabled: false # login con Google/GitHub, non serve
+  enabled: false
 notifications:
-  enabled: false # avvisi Slack/mail, non servono
+  enabled: false
 configs:
   params:
-    server.insecure: true # a HTTPS pensa già Traefik
+    server.insecure: true
 server:
-  httproute: # regola: argocd.home.lan → Argo CD
+  httproute:
     enabled: true
-    hostnames: [argocd.home.lan] # solo da casa
+    hostnames: [argocd.home.lan]
     parentRefs:
       - name: traefik-gateway
         namespace: traefik
-        sectionName: websecure # usa l'ingresso HTTPS
+        sectionName: websecure

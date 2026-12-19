@@ -5,7 +5,7 @@ gateway:
   listeners:
     web:
       namespacePolicy:
-        from: All # le HTTPRoute stanno nei namespace delle app
+        from: All
     websecure:
       port: 8443
       protocol: HTTPS
