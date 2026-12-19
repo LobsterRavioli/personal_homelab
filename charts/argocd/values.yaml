@@ -10,7 +10,7 @@ configs:
 server:
   httproute: # regola: argocd.home.lan → Argo CD
     enabled: true
-    hostnames: [argocd.home.lan]
+    hostnames: [argocd.home.lan, argocd.kubetom.dev] # da casa, da fuori (tunnel)
     parentRefs:
       - name: traefik-gateway
         namespace: traefik
