@@ -24,7 +24,7 @@ flowchart LR
     internet(["Internet"]) --> tunnel["Cloudflare Tunnel"] --> traefik["Traefik"]
     lan(["Home network"]) --> traefik
     traefik --> public["<b>*.kubetom.dev</b><br/>openGym"]
-    traefik --> home["<b>*.home.lan</b><br/>Argo CD<br/>Grafana<br/>Headlamp<br/>Pi-hole<br/>Sure"]
+    traefik --> home["<b>*.home.lan</b><br/>Argo CD<br/>FreshRSS<br/>Grafana<br/>Headlamp<br/>Pi-hole<br/>Sure"]
 ```
 
 Behind the apps:
