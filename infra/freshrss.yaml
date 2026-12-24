@@ -80,7 +80,7 @@ spec:
     - name: traefik-gateway
       namespace: traefik
       sectionName: websecure
-  hostnames: [freshrss.home.lan]
+  hostnames: [freshrss.home.lan, freshrss.kubetom.dev]
   rules:
     - backendRefs:
         - name: freshrss
