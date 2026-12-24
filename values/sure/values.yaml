@@ -1,0 +1,38 @@
+rails:
+  existingSecret: sure-app
+  extraEnv:
+    APP_DOMAIN: sure.home.lan
+    ALLOWED_HOSTS: sure.home.lan
+cnpg:
+  cluster:
+    instances: 1
+    existingSecret: sure-app
+    storage:
+      size: 10Gi
+redisOperator:
+  enabled: false
+  managed:
+    enabled: false
+redisSimple:
+  enabled: true
+web:
+  affinity: &sameNode
+    podAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - topologyKey: kubernetes.io/hostname
+          labelSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/component
+                operator: In
+                values: [web, worker]
+  extraVolumes: &volumes
+    - name: storage
+      persistentVolumeClaim:
+        claimName: sure-storage
+  extraVolumeMounts: &mounts
+    - name: storage
+      mountPath: /rails/storage
+worker:
+  affinity: *sameNode
+  extraVolumes: *volumes
+  extraVolumeMounts: *mounts
