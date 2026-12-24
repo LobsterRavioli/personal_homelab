@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<opml version="2.0">
+  <head>
+    <title>Feed</title>
+  </head>
+  <body>
+    <outline text="DevOps e cloud">
+      <outline type="rss" text="SRE Weekly" title="SRE Weekly" xmlUrl="https://sreweekly.com/feed/" />
+      <outline type="rss" text="Kubernetes Blog" title="Kubernetes Blog" xmlUrl="https://kubernetes.io/feed.xml" />
+      <outline type="rss" text="Last Week in AWS" title="Last Week in AWS" xmlUrl="https://www.lastweekinaws.com/feed.xml" />
+    </outline>
+    <outline text="AI e MLOps">
+      <outline type="rss" text="Simon Willison" title="Simon Willison" xmlUrl="https://simonwillison.net/atom/entries/" />
+      <outline type="rss" text="Hamel Husain" title="Hamel Husain" xmlUrl="https://hamel.dev/index.xml" />
+    </outline>
+    <outline text="Self-hosting">
+      <outline type="rss" text="Self-Host Weekly" title="Self-Host Weekly" xmlUrl="https://selfh.st/weekly/rss/" />
+    </outline>
+    <outline text="Cybersecurity">
+      <outline type="rss" text="tl;dr sec" title="tl;dr sec" xmlUrl="https://rss.beehiiv.com/feeds/xgTKUmMmUm.xml" />
+    </outline>
+    <outline text="Ingegneri">
+      <outline type="rss" text="Boris Cherny" title="Boris Cherny" xmlUrl="https://borischerny.com/feed.xml" />
+      <outline type="rss" text="Mitchell Hashimoto" title="Mitchell Hashimoto" xmlUrl="https://mitchellh.com/feed.xml" />
+      <outline type="rss" text="Armin Ronacher" title="Armin Ronacher" xmlUrl="https://lucumr.pocoo.org/feed.atom" />
+      <outline type="rss" text="Addy Osmani" title="Addy Osmani" xmlUrl="https://addyo.substack.com/feed" />
+      <outline type="rss" text="Ryan Peterman" title="Ryan Peterman" xmlUrl="https://www.developing.dev/feed" />
+      <outline type="rss" text="Marc Brooker" title="Marc Brooker" xmlUrl="https://brooker.co.za/blog/rss.xml" />
+      <outline type="rss" text="Jaana Dogan" title="Jaana Dogan" xmlUrl="https://rakyll.org/index.xml" />
+      <outline type="rss" text="Werner Vogels" title="Werner Vogels" xmlUrl="https://www.allthingsdistributed.com/atom.xml" />
+      <outline type="rss" text="antirez" title="antirez" xmlUrl="https://antirez.com/rss" />
+      <outline type="rss" text="Pragmatic Engineer" title="Pragmatic Engineer" xmlUrl="https://newsletter.pragmaticengineer.com/feed" />
+    </outline>
+    <outline text="Notizie">
+      <outline type="rss" text="Hacker News Daily" title="Hacker News Daily" xmlUrl="https://www.daemonology.net/hn-daily/index.rss" />
+    </outline>
+    <outline text="YouTube">
+      <outline type="rss" text="DevOps &amp; AI Toolkit" title="DevOps &amp; AI Toolkit" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCfz8x0lVzJpb_dgWm9kPVrw" />
+      <outline type="rss" text="TechWorld with Nana" title="TechWorld with Nana" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCdngmbVKX1Tgre699-XLlUA" />
+      <outline type="rss" text="Christian Lempa" title="Christian Lempa" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCZNhwA1B5YqiY1nLzmM0ZRg" />
+      <outline type="rss" text="Techno Tim" title="Techno Tim" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCOk-gHyjcWZNj3Br4oxwh0A" />
+      <outline type="rss" text="IppSec" title="IppSec" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCa6eh7gCkpPo5XXUDfygQQA" />
+      <outline type="rss" text="Simone Rizzo" title="Simone Rizzo" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbMlkb79E12CwveGAtdFj-A" />
+    </outline>
+    <outline text="Brevi">
+      <outline type="rss" text="KodeKloud (brevi)" title="KodeKloud (brevi)" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHSWj8mqQCcrcBlXPi4ThRDQ" />
+      <outline type="rss" text="Pragmatic Engineer (brevi)" title="Pragmatic Engineer (brevi)" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHPbwhExawYrn9xxI21TFfyw" />
+      <outline type="rss" text="John Hammond (brevi)" title="John Hammond (brevi)" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHVeW9qkBjo3zosnqUbG7CFw" />
+      <outline type="rss" text="That DevOps Guy (brevi)" title="That DevOps Guy (brevi)" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHFe9-V_rN9nLqVNiI8Yof3w" />
+      <outline type="rss" text="Simone Rizzo (brevi)" title="Simone Rizzo (brevi)" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHbMlkb79E12CwveGAtdFj-A" />
+    </outline>
+  </body>
+</opml>
