@@ -23,6 +23,11 @@ prometheus:
 grafana:
   admin:
     existingSecret: grafana-admin
+  sidecar:
+    dashboards:
+      resource: configmap
+    datasources:
+      resource: configmap
   route:
     main:
       enabled: true
