@@ -23,7 +23,7 @@ The three nodes form a kubeadm cluster. All web traffic goes through Traefik, wh
 flowchart LR
     internet(["Internet"]) --> tunnel["Cloudflare Tunnel"] --> traefik["Traefik"]
     lan(["Home network"]) --> traefik
-    traefik --> public["<b>*.kubetom.dev</b><br/>FreshRSS<br/>openGym"]
+    traefik --> public["<b>*.kubetom.dev</b><br/>FreshRSS<br/>Grafana<br/>openGym"]
     traefik --> home["<b>*.home.lan</b><br/>Argo CD<br/>FreshRSS<br/>Grafana<br/>Pi-hole<br/>Sure"]
 ```
 
