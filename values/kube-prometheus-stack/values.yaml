@@ -23,6 +23,14 @@ prometheus:
 grafana:
   admin:
     existingSecret: grafana-admin
+  persistence:
+    enabled: true
+    size: 1Gi
+  deploymentStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
   grafana.ini:
     security:
       cookie_secure: true
