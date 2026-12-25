@@ -23,6 +23,9 @@ prometheus:
 grafana:
   admin:
     existingSecret: grafana-admin
+  grafana.ini:
+    security:
+      cookie_secure: true
   sidecar:
     dashboards:
       resource: configmap
@@ -31,7 +34,19 @@ grafana:
   route:
     main:
       enabled: true
-      hostnames: [grafana.home.lan]
+      hostnames: [grafana.home.lan, grafana.kubetom.dev]
+      additionalRules:
+        - matches:
+            - path:
+                type: PathPrefix
+                value: /metrics
+          filters:
+            - type: RequestRedirect
+              requestRedirect:
+                path:
+                  type: ReplaceFullPath
+                  replaceFullPath: /
+                statusCode: 302
       parentRefs:
         - name: traefik-gateway
           namespace: traefik
